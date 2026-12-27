@@ -11,8 +11,11 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Environment Variables
-.env
+.env*
 
 # System Files
 .DS_Store
 Thumbs.db
+
+# Vercel
+.vercel/

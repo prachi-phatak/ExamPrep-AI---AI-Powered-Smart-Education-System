@@ -243,12 +243,23 @@ Add the following configuration:
 
 ```env
 SECRET_KEY=your_secret_key
+DATABASE_URL=sqlite:///examprep.db
 GEMINI_API_KEY=your_gemini_api_key
 GEMINI_MODEL=your_gemini_model
 GEMINI_FALLBACK_MODEL=your_fallback_model
 ```
 
 Replace the placeholder values with your actual credentials and supported model names.
+
+`DATABASE_URL` is optional for local development. If it is omitted, the
+application uses the local SQLite database at `instance/examprep.db`. On
+Vercel, set `DATABASE_URL` to a managed PostgreSQL connection string for
+persistent data. The application accepts both `postgres://` and
+`postgresql://` URLs and normalizes them for SQLAlchemy.
+
+For Vercel, configure `SECRET_KEY`, `DATABASE_URL`, `GEMINI_API_KEY`,
+`GEMINI_MODEL`, and `GEMINI_FALLBACK_MODEL` in the project environment.
+Do not commit `.env` or any credentials.
 
 ### Step 7: Run the Application
 

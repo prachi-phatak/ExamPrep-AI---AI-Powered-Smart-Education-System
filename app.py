@@ -32,7 +32,9 @@ from models import (
 )
 
 import json
+import os
 import re
+import shutil
 import time
 
 
@@ -40,6 +42,22 @@ def create_app():
 
     app = Flask(__name__)
     app.config.from_object(Config)
+
+    if os.getenv("VERCEL") and not os.getenv("DATABASE_URL"):
+        bundled_database = os.path.join(
+            app.instance_path,
+            "examprep.db"
+        )
+        serverless_database = "/tmp/examprep.db"
+
+        if (
+            os.path.exists(bundled_database)
+            and not os.path.exists(serverless_database)
+        ):
+            shutil.copy2(
+                bundled_database,
+                serverless_database
+            )
 
     db.init_app(app)
     login_manager.init_app(app)
@@ -2235,21 +2253,7 @@ Return ONLY valid JSON:
                 "priority": "High"
             })
 
-        return render_template(
-            "performance.html",
-            total_quizzes=total_quizzes,
-            total_questions=total_questions,
-            total_correct=total_correct,
-            average_score=average_score,
-            highest_score=highest_score,
-            accuracy=accuracy,
-            subject_performance=subject_performance,
-            topic_performance=topic_performance,
-            strong_topics=strong_topics,
-            weak_topics=weak_topics,
-            progress_data=progress_data,
-            recommendations=recommendations
-        )
+        return progress_dashboard()
 
 
     # ==========================================
